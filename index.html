@@ -3,436 +3,250 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#04140e">
 <title>المؤذن — مواقيت الصلاة والمصحف | تحميل التطبيق</title>
 <meta name="description" content="المؤذن: تطبيق أندرويد عربي لمواقيت الصلاة والأذان والقبلة والمصحف كاملًا والأذكار وختمة القرآن. تحميل مباشر لملف APK، بلا حساب وبلا إعلانات.">
+<meta name="theme-color" content="#f7f3e8">
 <meta property="og:title" content="المؤذن — مواقيت الصلاة والمصحف">
 <meta property="og:description" content="مواقيت دقيقة، أذان بصوت المؤذن، قبلة، مصحف كامل، أذكار وختمة. تحميل مباشر.">
 <meta property="og:image" content="home.jpg">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Amiri:ital,wght@0,400;0,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#04140e; --ink-2:#081a15; --ink-3:#0c2218;
-  --gold:#f2cb6b; --gold-soft:#ffe9a8; --gold-deep:#f2cb6b; --cream-bright:#fbf6e6;
-  --emerald:#12a36b; --emerald-deep:#0b6b4a;
-  --cream:#f6f2e4; --muted:#9db8aa; --line:rgba(242,203,107,.16);
+  --paper:#f7f3e8; --paper2:#f1ebdc; --ink:#16241c; --ink2:#4d6055;
+  --green:#0b6b4a; --green-deep:#0a4a34; --gold:#c8a95f; --line:#dcd3bd; --white:#fffdf8;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0; background:var(--ink); color:var(--cream);
-  font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
-  font-size:17px; line-height:1.75; -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-body::before{
-  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
-  background:
-    radial-gradient(900px 520px at 82% -8%, rgba(18,163,107,.28), transparent 62%),
-    radial-gradient(760px 480px at 12% 4%, rgba(242,203,107,.14), transparent 60%),
-    radial-gradient(1000px 700px at 50% 108%, rgba(11,107,74,.22), transparent 65%),
-    linear-gradient(180deg,#04140e 0%,#05170f 45%,#03110c 100%);
-}
-body::after{
-  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.05;
-  background-image:radial-gradient(circle at 1px 1px, #ffe9a8 1px, transparent 0);
-  background-size:26px 26px;
-}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:16.5px;line-height:1.85;
+  -webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-.wrap{width:min(1180px,92vw);margin-inline:auto}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.08em;
-  color:var(--gold);font-weight:700;text-transform:uppercase
-}
-.eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
-h1,h2,h3{line-height:1.25;margin:0;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
-.lead,.sub{text-wrap:pretty}
-h2{font-size:clamp(28px,4vw,44px)}
-.lead{color:var(--muted);font-size:clamp(16px,1.6vw,19px);margin:0}
-.gold{background:linear-gradient(100deg,#fff6d2,#ffe9a8 45%,#f2cb6b 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+img{display:block;max-width:100%}
+.wrap{width:min(1140px,90vw);margin-inline:auto}
+h1,h2,h3{font-family:'Amiri',serif;margin:0;font-weight:700;letter-spacing:-.01em}
+.kicker{font-size:12px;letter-spacing:.24em;color:var(--green);font-weight:600;font-family:'IBM Plex Sans Arabic',sans-serif}
 
 /* header */
-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);
-  background:linear-gradient(180deg,rgba(4,20,14,.86),rgba(4,20,14,.55));
-  border-bottom:1px solid rgba(242,203,107,.10)}
-.nav{display:flex;align-items:center;gap:18px;height:74px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}
-.brand img{width:40px;height:40px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.45);border:1px solid rgba(242,203,107,.28)}
-.brand small{display:block;font-size:10.5px;font-weight:500;color:var(--muted);letter-spacing:.16em;line-height:1}
-.nav-links{display:flex;gap:26px;margin-inline-start:auto;font-size:15px;color:#cfe0d6}
-.nav-links a{opacity:.85;transition:.2s}
-.nav-links a:hover{opacity:1;color:var(--gold-soft)}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  border-radius:999px;font-weight:800;font-family:inherit;cursor:pointer;
-  border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s;
-}
-.btn-gold{
-  background:linear-gradient(180deg,#ffeec0,#ffe9a8 30%,#f2cb6b 78%);
-  color:#2a1d03;box-shadow:0 10px 26px rgba(242,203,107,.22),inset 0 1px 0 rgba(255,255,255,.5);
-}
-.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(242,203,107,.3)}
-.btn-ghost{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14);color:var(--cream)}
-.btn-ghost:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
-.btn-sm{padding:10px 20px;font-size:14.5px}
-.btn-lg{padding:17px 34px;font-size:18px}
-.nav .btn{margin-inline-start:6px}
+header{position:sticky;top:0;z-index:40;background:rgba(247,243,232,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;height:70px}
+.mark{display:flex;align-items:center;gap:10px}
+.mark img{width:36px;height:36px;border-radius:10px;border:1px solid var(--line)}
+.mark b{font-family:'Amiri',serif;font-size:21px;font-weight:700;line-height:1}
+.mark small{display:block;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:9.5px;letter-spacing:.2em;color:var(--ink2);line-height:1.4}
+.links{display:flex;gap:26px;margin-inline-start:auto;font-size:14px;color:var(--ink2)}
+.links a:hover{color:var(--ink)}
+.pill{border:1px solid var(--ink);border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:600;color:var(--ink);transition:.2s}
+.pill:hover{background:var(--ink);color:var(--paper)}
 
-/* hero */
-.hero{padding:clamp(38px,6vw,86px) 0 clamp(30px,4vw,56px)}
-.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,4vw,54px);align-items:center}
-.hero h1{font-size:clamp(42px,6.4vw,76px);margin:14px 0 10px}
-.hero .sub{font-size:clamp(17.5px,1.85vw,23px);font-weight:700;color:#e9f3ec;margin:0 0 14px;max-width:30ch}
-.hero p.lead{max-width:46ch}
-.pill{
-  display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;
-  background:rgba(18,163,107,.12);border:1px solid rgba(18,163,107,.34);
-  color:#bfe9d3;font-size:13.5px;font-weight:600
-}
-.dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.15)}
-.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:28px}
-.meta{margin:20px 0 0;color:#7f9a8c;font-size:14px;line-height:2;display:flex;flex-wrap:wrap;gap:0 0}
-.meta span{white-space:nowrap}
-.meta span+span::before{content:"·";margin:0 9px;color:#4d6a5c}
-.meta b{color:#c7dbcf;font-weight:700}
-.hash{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#6d8a7b;word-break:break-all;max-width:44ch;margin-top:6px;direction:ltr;text-align:right}
+/* masthead */
+.mast{padding:clamp(30px,5vw,64px) 0 0;text-align:center}
+.mast h1{font-size:clamp(64px,13vw,148px);line-height:.92;margin:10px 0 4px}
+.mast .deck{font-family:'Amiri',serif;font-size:clamp(19px,3.2vw,30px);color:var(--ink2);line-height:1.6;margin:0 auto;max-width:26ch}
+.mast .rule{height:1px;background:var(--ink);opacity:.7;margin:clamp(22px,3vw,34px) 0 0}
+.metabar{display:flex;flex-wrap:wrap;justify-content:center;gap:0;border-bottom:1px solid var(--line)}
+.metabar span{padding:11px 18px;font-size:12.5px;color:var(--ink2);border-inline-start:1px solid var(--line)}
+.metabar span:first-child{border-inline-start:0}
 
-/* phone mockups */
-.stage{position:relative;display:flex;justify-content:center;align-items:center;min-height:520px;isolation:isolate}
-.stage .glow{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle,rgba(18,163,107,.34),rgba(18,163,107,0) 68%);filter:blur(8px);z-index:-1}
-.phone{
-  position:relative;width:clamp(150px,15.5vw,214px);border-radius:30px;padding:7px;
-  background:linear-gradient(160deg,#20332b,#0a1712 60%);
-  border:1px solid rgba(255,255,255,.10);
-  box-shadow:0 30px 60px -18px rgba(0,0,0,.85),0 0 0 1px rgba(242,203,107,.10);
-  transition:transform .4s ease
-}
-.phone img{border-radius:24px;width:100%}
-.phone.main{width:clamp(178px,18.5vw,250px);z-index:3;transform:translateY(-16px)}
-.phone.left{transform:rotate(-8deg) translateX(22px);z-index:2;opacity:.96}
-.phone.right{transform:rotate(8deg) translateX(-22px);z-index:2;opacity:.96}
-.stage:hover .phone.main{transform:translateY(-26px)}
+/* hero spread */
+.hero{padding:clamp(26px,3.6vw,44px) 0 0}
+.spread{display:grid;grid-template-columns:1fr;gap:clamp(20px,3vw,40px);align-items:start}
+.lead{font-size:clamp(16px,1.35vw,19px);line-height:1.95;color:var(--ink)}
+.lead p{margin:0 0 14px}
+.lead p b{font-weight:600}
+.figure{border:1px solid var(--line);background:var(--white);padding:10px;box-shadow:0 24px 50px -34px rgba(22,36,28,.5)}
+.figure img{width:100%;max-height:min(62vh,600px);object-fit:cover;object-position:top center}
+.cap{display:flex;gap:8px;font-size:12.5px;color:var(--ink2);padding:10px 2px 0;line-height:1.6}
+.cap b{font-weight:600;color:var(--ink);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--green);color:#f7f3e8;
+  border-radius:999px;padding:16px 30px;font-weight:600;font-size:17px;transition:.2s;box-shadow:0 14px 30px -18px rgba(11,107,74,.9)}
+.btn:hover{background:var(--green-deep);transform:translateY(-1px)}
+.btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn small{font-weight:400;font-size:12px;opacity:.85}
+.cta-block{display:flex;flex-direction:column;gap:9px;align-items:flex-start;margin-top:22px}
+.btn-note{font-size:12px;color:var(--ink2)}
+
+/* numbers */
+.numbers{display:grid;grid-template-columns:repeat(2,1fr);border-block:1px solid var(--line);margin:clamp(26px,3.4vw,44px) 0 0}
+.numbers div{padding:22px 10px;text-align:center;border-inline-start:1px solid var(--line)}
+.numbers div:nth-child(odd){border-inline-start:0}
+.numbers b{display:block;font-family:'Amiri',serif;font-size:clamp(30px,3.4vw,44px);line-height:1;font-weight:700}
+.numbers span{font-size:12px;color:var(--ink2)}
 
 /* sections */
-section{padding:clamp(46px,6vw,90px) 0}
-#features{padding-bottom:clamp(24px,3vw,44px)}
-#shots{padding-top:clamp(26px,3.2vw,52px)}
-.sec-head{max-width:720px;margin-bottom:clamp(26px,3vw,42px)}
-.sec-head h2{margin:12px 0 12px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{
-  position:relative;padding:24px 22px;border-radius:22px;
-  background:linear-gradient(165deg,rgba(255,255,255,.062),rgba(255,255,255,.018));
-  border:1px solid rgba(255,255,255,.085);
-  box-shadow:0 20px 40px -30px rgba(0,0,0,.9);
-  transition:transform .25s ease,border-color .25s ease,background .25s
-}
-.card:hover{transform:translateY(-4px);border-color:rgba(242,203,107,.32);background:linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,255,255,.025))}
-.card h3{font-size:17.5px;margin:14px 0 7px;font-weight:700}
-.card p{margin:0;font-size:14.5px;line-height:1.7;color:#a9c2b4}
-.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
-  background:linear-gradient(160deg,rgba(242,203,107,.20),rgba(242,203,107,.05));
-  border:1px solid rgba(242,203,107,.28)}
-.ico svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+section{padding:clamp(34px,4.6vw,64px) 0 0}
+.sechead{display:flex;align-items:flex-end;gap:14px;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:6px}
+.sechead h2{font-size:clamp(24px,3vw,34px)}
+.sechead span{margin-inline-start:auto;font-size:11.5px;letter-spacing:.2em;color:var(--green);font-weight:600;white-space:nowrap}
+.list{display:grid;grid-template-columns:1fr}
+.item{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.item i{font-family:'Amiri',serif;font-style:normal;font-size:17px;color:var(--green);line-height:1.6}
+.item h3{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:16.5px;font-weight:600;margin:0 0 3px;letter-spacing:0}
+.item p{margin:0;font-size:14px;color:var(--ink2);line-height:1.8}
 
-/* stats band */
-.band{border-block:1px solid rgba(242,203,107,.12);background:linear-gradient(90deg,rgba(18,163,107,.10),rgba(242,203,107,.05),rgba(18,163,107,.10))}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:30px 0;text-align:center}
-.stat b{display:block;font-size:clamp(24px,3vw,34px);font-weight:800}
-.stat span{font-size:13.5px;color:var(--muted)}
+/* verse band */
+.verse{background:var(--green-deep);color:#f6f1e2;text-align:center;padding:clamp(34px,5vw,60px) 0;margin-top:clamp(34px,4.6vw,64px)}
+.verse p{font-family:'Amiri',serif;font-size:clamp(21px,3.4vw,36px);line-height:1.95;margin:0 0 10px;color:#fbf6e6}
+.verse span{font-size:11.5px;letter-spacing:.06em;color:#bcd6c7}
 
-/* gallery */
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 22px;padding:8px 4px 26px}
-.gallery::-webkit-scrollbar{height:6px}
-.gallery::-webkit-scrollbar-thumb{background:rgba(242,203,107,.28);border-radius:99px}
-.shot{margin:0;text-align:center}
-.shot .phone{width:100%;margin-inline:auto}
-.shot figcaption{margin-top:14px;font-size:14px;color:#b9cfc3;font-weight:600}
-.shot small{display:block;color:#71897d;font-size:12.5px;font-weight:400}
-
-/* verse */
-.verse{padding:0}
-.verse .wrap{text-align:center;border-block:1px solid rgba(242,203,107,.14);padding:clamp(26px,3.4vw,44px) 0}
-.ayah{font-family:'Amiri',serif;font-size:clamp(22px,3.1vw,36px);line-height:2;margin:0 0 10px;
-  color:var(--cream-bright);text-shadow:0 1px 0 rgba(0,0,0,.25)}
-.ayah-src{font-size:13px;letter-spacing:.05em;color:#8aa79a}
+/* screens */
+.shots{display:flex;gap:14px;overflow-x:auto;padding:22px 0 10px;scrollbar-width:thin}
+.shots figure{margin:0;flex:0 0 auto;width:150px}
+.shots img{border:1px solid var(--line);background:var(--white);padding:6px}
+.shots figcaption{font-size:12px;color:var(--ink2);padding-top:8px}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
-.step{position:relative;padding:28px 24px 26px;border-radius:22px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
-.step::before{
-  counter-increment:s;content:counter(s);position:absolute;top:-18px;inset-inline-start:22px;
-  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
-  font-weight:800;font-size:18px;color:#2a1d03;
-  background:linear-gradient(180deg,#fff3c8,#ffe9a8 55%,#f2cb6b);
-  box-shadow:0 10px 24px rgba(242,203,107,.24)
-}
-.step h3{font-size:17px;margin:16px 0 8px}
-.step p{margin:0;color:#a9c2b4;font-size:14.5px}
-.note{
-  margin-top:22px;display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:18px;
-  background:rgba(18,163,107,.10);border:1px solid rgba(18,163,107,.28);color:#cfe6da;font-size:14.5px
-}
-.note svg{width:20px;height:20px;flex:0 0 auto;stroke:#34d399;fill:none;stroke-width:1.8;margin-top:3px}
+.steps{display:grid;gap:0;counter-reset:s}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:'Amiri',serif;color:var(--green);font-size:16px}
+.step p{margin:0;font-size:14px;color:var(--ink2)}
+.step p b{color:var(--ink);font-weight:600}
 
-/* final cta */
-.final{
-  text-align:center;padding:clamp(40px,5vw,64px) 24px;border-radius:30px;
-  background:radial-gradient(700px 320px at 50% 0%,rgba(242,203,107,.16),transparent 70%),rgba(255,255,255,.03);
-  border:1px solid rgba(242,203,107,.20)
-}
-.final h2{margin-bottom:10px}
-.final .lead{max-width:52ch;margin:0 auto 26px}
+/* closing */
+.close{text-align:center;padding:clamp(40px,5.4vw,72px) 0 0;border-top:1px solid var(--ink);margin-top:clamp(34px,4.6vw,64px)}
+.close h2{font-size:clamp(26px,3.6vw,42px);margin-bottom:8px}
+.close p{color:var(--ink2);font-size:13.5px;margin:0 0 22px}
+.close .btn{font-size:18px}
 
-/* footer */
-footer{border-top:1px solid rgba(242,203,107,.12);padding:34px 0 44px;color:#7f9a8c;font-size:13.5px}
-.foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.foot a{color:#b9cfc3}
-.foot a:hover{color:var(--gold-soft)}
-.foot .brand{font-size:16px;color:var(--cream)}
+footer{border-top:1px solid var(--line);margin-top:clamp(34px,4.6vw,64px);padding:20px 0 34px;font-size:12.5px;color:var(--ink2)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+footer a:hover{color:var(--ink)}
 
-@media (max-width:980px){
-  .gallery{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:18px}
-  .shot{flex:0 0 auto;width:200px;scroll-snap-align:center}
-  .hero-grid{grid-template-columns:1fr}
-  .stage{min-height:0;margin-top:26px}
-  .phone.left,.phone.right{display:none}
-  .phone.main{transform:none;width:min(56vw,240px)}
-  .cards{grid-template-columns:repeat(2,1fr)}
-  .steps{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr);gap:22px}
-  .nav-links{display:none}
+@media(min-width:820px){
+  .spread{grid-template-columns:1.05fr .95fr}
+  .numbers{grid-template-columns:repeat(4,1fr)}
+  .numbers div:nth-child(odd){border-inline-start:1px solid var(--line)}
+  .numbers div:first-child{border-inline-start:0}
+  .list{grid-template-columns:1fr 1fr;column-gap:clamp(24px,3vw,48px)}
+  .shots{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}
+  .shots figure{width:auto}
+  .steps{grid-template-columns:repeat(3,1fr);column-gap:clamp(20px,2.6vw,40px)}
+  .step{border-bottom:0;border-top:1px solid var(--line);padding-top:16px}
 }
-@media (max-width:560px){
-  .cards{grid-template-columns:1fr}
-  .nav{height:66px}
-  .nav .btn{padding:9px 16px;font-size:13.5px}
-  .cta-row .btn-lg{width:100%}
-  .shot{width:200px}
+@media(max-width:819px){
+  .links{display:none}
+  .metabar{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
+  .metabar span{border:0;padding:9px 6px;font-size:12.5px;color:var(--ink2)}
+  .metabar span:nth-child(n+3){border-top:1px solid var(--line)}
+  .metabar span:nth-child(even){border-inline-start:1px solid var(--line)}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top">
-      <img src="icon.png" alt="أيقونة تطبيق المؤذن">
-      <span>المؤذن<small>AL-SALAH</small></span>
+    <a class="mark" href="#top">
+      <img src="icon.png" alt="شعار المؤذن">
+      <span><b>المؤذن</b><small>AL-SALAH</small></span>
     </a>
-    <nav class="nav-links">
-      <a href="#features">المميزات</a>
-      <a href="#shots">صور التطبيق</a>
-      <a href="#install">التثبيت</a>
-    </nav>
-    <a class="btn btn-gold btn-sm" href="https://github.com/mas2026zoom-dotcom/-/releases/download/v3.2.5/al-salah-3.2.5.apk" download>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
-      تحميل
-    </a>
+    <nav class="links"><a href="#features">المميزات</a><a href="#shots">الشاشات</a><a href="#install">التثبيت</a></nav>
+    <a class="pill" href="https://github.com/mas2026zoom-dotcom/-/releases/download/v3.2.5/al-salah-3.2.5.apk" download>تحميل</a>
   </div>
 </header>
 
-<main id="top">
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="pill"><span class="dot"></span> الإصدار 3.2.5 متاح الآن · أندرويد</span>
-        <h1><span class="gold">المؤذن</span></h1>
-        <p class="sub">صلاتك ومصحفك وأذكارك في تطبيق واحد.</p>
-        <p class="lead">
-          مواقيت محسوبة على جهازك بدقة، أذان بصوت المؤذن، قبلة بالبوصلة، المصحف كاملًا في 604 صفحات،
-          أذكار وسبحة وخطة ختمة للقرآن. بلا حساب، بلا إعلانات، وبلا اشتراكات.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-gold btn-lg" href="https://github.com/mas2026zoom-dotcom/-/releases/download/v3.2.5/al-salah-3.2.5.apk" download>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
-            تحميل التطبيق (APK)
-          </a>
-          <a class="btn btn-ghost btn-lg" href="#shots">شاهد صور التطبيق</a>
-        </div>
-        <p class="meta"><span>الإصدار <b>3.2.5</b></span><span>أندرويد <b>8.0 أو أحدث</b></span><span>الحجم <b>20.2 م.ب</b></span><span><b>مجاني بالكامل</b></span></p>
-        <div class="hash">SHA-256 &nbsp;cf1dc69a33a9ca3d…bcda685a67</div>
-      </div>
-      <div class="stage">
-        <div class="glow"></div>
-        <div class="phone left"><img src="adhkar.jpg" alt="شاشة الأذكار داخل التطبيق" loading="lazy"></div>
-        <div class="phone main"><img src="home.jpg" alt="شاشة مواقيت الصلاة في تطبيق المؤذن" loading="eager"></div>
-        <div class="phone right"><img src="qibla.jpg" alt="شاشة اتجاه القبلة في التطبيق" loading="lazy"></div>
-      </div>
-    </div>
+<div id="top" class="wrap mast">
+  <div class="kicker">تطبيق أندرويد عربي</div>
+  <h1>المؤذن</h1>
+  <p class="deck">مواقيتُ الصلاةِ، والمصحفُ، والأذكارُ — في هدوءٍ واحد.</p>
+  <div class="rule"></div>
+  <div class="metabar">
+    <span>الإصدار 3.2.5</span><span>أندرويد 8.0 أو أحدث</span><span>20.2 م.ب</span><span>مجاني بالكامل</span>
   </div>
+</div>
 
-  <div class="band">
-    <div class="wrap stats">
-      <div class="stat"><b class="gold">604</b><span>صفحة مصحف المدينة</span></div>
-      <div class="stat"><b class="gold">5</b><span>طرق حساب للمواقيت</span></div>
-      <div class="stat"><b class="gold">12</b><span>خطة ختمة حتى 12 شهرًا</span></div>
-      <div class="stat"><b class="gold">0</b><span>إعلانات أو حسابات</span></div>
-    </div>
-  </div>
-
-  <section id="features">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">لمحة عن التطبيق</span>
-        <h2>كل ما تحتاجه ليومك، في مكان واحد</h2>
-        <p class="lead">صُمّم المؤذن ليكون رفيقك من أذان الفجر إلى دعاء الليل: مواقيت وتنبيهات، وقرآن وأذكار، بهدوء وبلا زحام.</p>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-          <h3>مواقيت دقيقة</h3>
-          <p>تُحسب على جهازك من موقعك أو من مدينة تختارها، بطرق مصر ورابطة العالم الإسلامي وأم القرى وكراتشي وISNA، مع خيار العصر الحنفي.</p>
-        </article>
-        <article class="card">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M19 6a9 9 0 0 1 0 12"/></svg></div>
-          <h3>أذان بصوت المؤذن</h3>
-          <p>تنبيه للصلاة التالية بصوت الأذان، مع اختبار الصوت والتحكم في قناة التنبيه، ويُعاد جدولة التنبيه تلقائيًا بعد إعادة تشغيل الهاتف.</p>
-        </article>
-        <article class="card">
-          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 6-4 1 2-6z"/></svg></div>
-          <h3>القبلة بالبوصلة</h3>
-          <p>اتجاه القبلة محسوبًا جغرافيًا، مع بوصلة حيّة وتصحيح الانحراف المغناطيسي من حساسات جهازك.</p>
-        </article>
-        <article class="card">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M9 7h6"/><path d="M9 11h6"/></svg></div>
-          <h3>المصحف كاملًا</h3>
-          <p>604 صفحات من مصحف المدينة، فهرس للسور والأجزاء، بحث في النص العثماني، وحفظ للصفحات. وبعد تنزيل الصفحات مرة واحدة يعمل بدون إنترنت.</p>
-        </article>
-        <article class="card">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7"/><path d="M9 16h5"/></svg></div>
-          <h3>خطة ختمة</h3>
-          <p>خطط من شهر إلى 12 شهرًا، ورد يومي واضح، تذكير في الوقت الذي تختاره، وشاشة تقدّم تحفظ لك إنجازك.</p>
-        </article>
-        <article class="card">
-          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M9.5 10h5"/><path d="M9.5 14h5"/></svg></div>
-          <h3>أذكار وسبحة</h3>
-          <p>أذكار الصباح والمساء وبعد الصلاة، وسبحة مستقلة بأهداف 33 و99 و100 و1000 مع حفظ تلقائي للعدّاد.</p>
-        </article>
-        <article class="card">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></svg></div>
-          <h3>أدعية وتقويم</h3>
-          <p>أدعية قرآنية ونبوية مع مراجعها، وتقويم هجري شهري بالمناسبات، مع تنبيه لاحتمال اختلاف التاريخ يومًا بسبب الرؤية.</p>
-        </article>
-        <article class="card">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 8c3-3 11-3 14 0"/><path d="M5 16c3 3 11 3 14 0"/></svg></div>
-          <h3>تصميم «نور»</h3>
-          <p>واجهة عربية بالكامل، داكنة بلمسة ذهبية، بشريط تنقل عائم وخطوط واضحة للقراءة الطويلة.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="verse">
-    <div class="wrap">
-      <p class="ayah">﴿ وَأَقِمِ الصَّلَاةَ ۖ إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ ﴾</p>
-      <span class="ayah-src">سورة العنكبوت · الآية 45</span>
-    </div>
-  </section>
-
-  <section id="shots">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">صور من التطبيق</span>
-        <h2>كما ستراه على هاتفك</h2>
-        <p class="lead">لقطات حقيقية من شاشات التطبيق، من غير تصميم أو تعديل.</p>
-      </div>
-    </div>
-    <div class="wrap">
-      <div class="gallery">
-        <figure class="shot">
-          <div class="phone"><img src="home.jpg" alt="شاشة مواقيت الصلاة" loading="lazy"></div>
-          <figcaption>مواقيت الصلاة<small>الصلاة التالية في المقدمة</small></figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="phone"><img src="times.jpg" alt="شاشة مواقيت اليوم والتاريخ الهجري" loading="lazy"></div>
-          <figcaption>مواقيت اليوم<small>التاريخ الهجري والطرق</small></figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="phone"><img src="qibla.jpg" alt="شاشة اتجاه القبلة" loading="lazy"></div>
-          <figcaption>القبلة<small>بوصلة حيّة</small></figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="phone"><img src="mushaf.jpg" alt="صفحة من المصحف" loading="lazy"></div>
-          <figcaption>المصحف<small>604 صفحات مصحف المدينة</small></figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="phone"><img src="quran.jpg" alt="فهرس سور القرآن" loading="lazy"></div>
-          <figcaption>فهرس القرآن<small>سور وأجزاء وبحث</small></figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="phone"><img src="adhkar.jpg" alt="شاشة الأذكار" loading="lazy"></div>
-          <figcaption>الأذكار<small>صباح ومساء وبعد الصلاة</small></figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="phone"><img src="tasbeeh.jpg" alt="شاشة السبحة" loading="lazy"></div>
-          <figcaption>السبحة<small>أهداف 33 و99 و100</small></figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="phone"><img src="calendar.jpg" alt="شاشة التقويم الهجري" loading="lazy"></div>
-          <figcaption>التقويم الهجري<small>شهر كامل بالمناسبات</small></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="install">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">التثبيت</span>
-        <h2>ثلاث خطوات ويصبح على هاتفك</h2>
-        <p class="lead">التطبيق يُثبَّت مباشرة من ملف APK، خارج المتاجر، بدون حساب ولا تسجيل.</p>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <h3>نزّل الملف</h3>
-          <p>اضغط زر التحميل وسيبدأ تنزيل ملف <b>al-salah-3.2.5.apk</b> (20.2 م.ب) مباشرة.</p>
-        </div>
-        <div class="step">
-          <h3>اسمح بالتثبيت</h3>
-          <p>افتح الملف، وإن طلب الهاتف السماح بالتثبيت من هذا المصدر فعّل «السماح من هذا المصدر» ثم أكمل.</p>
-        </div>
-        <div class="step">
-          <h3>افتح وامنح الأذونات</h3>
-          <p>اسمح بالموقع والإشعارات، ولأدق تنبيه فعّل «التنبيهات الدقيقة» من إعدادات أندرويد.</p>
-        </div>
-      </div>
-      <div class="note">
-        <svg viewBox="0 0 24 24"><path d="M12 3 3 7v6c0 5 4 7.5 9 8 5-.5 9-3 9-8V7z"/><path d="m8.5 12 2.5 2.5L16 10"/></svg>
-        <span>التحديثات تُثبَّت فوق النسخة الموجودة وتحتفظ ببياناتك وإعداداتك، فلا تحتاج إلى حذف التطبيق.</span>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="final">
-        <span class="eyebrow" style="justify-content:center">جاهز؟</span>
-        <h2 style="margin-top:12px">حمّل المؤذن وابدأ بيومك على أذان</h2>
-        <p class="lead">الإصدار 3.2.5 · أندرويد 8.0 أو أحدث · مجاني بالكامل.</p>
-        <a class="btn btn-gold btn-lg" href="https://github.com/mas2026zoom-dotcom/-/releases/download/v3.2.5/al-salah-3.2.5.apk" download>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+<div class="wrap hero">
+  <div class="spread">
+    <div class="lead">
+      <p>تطبيق عربي يحسب مواقيت الصلاة على جهازك بدقة، ويؤذّن لك بصوت المؤذن، ويرشدك إلى القبلة، ويحمل المصحف كاملًا في 604 صفحات، مع الأذكار والسبحة وخطة ختمة للقرآن.</p>
+      <p>مبني لهاتفك: بلا حساب، بلا إعلانات، بلا اشتراكات. تُثبَّته من ملف واحد، ويُحدَّث فوق نسختك القديمة مع الاحتفاظ ببياناتك.</p>
+      <div class="cta-block">
+        <a class="btn" href="https://github.com/mas2026zoom-dotcom/-/releases/download/v3.2.5/al-salah-3.2.5.apk" download>
+          <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
           تحميل التطبيق (APK)
         </a>
+        <span class="btn-note">الإصدار 3.2.5 · 20.2 م.ب · أندرويد 8.0 أو أحدث</span>
       </div>
     </div>
-  </section>
-</main>
+    <div>
+      <div class="figure"><img src="home.jpg" alt="شاشة مواقيت الصلاة داخل تطبيق المؤذن"></div>
+      <div class="cap"><b>من داخل التطبيق</b> الصلاة القادمة في المقدمة، وبقية اليوم على خط واحد.</div>
+    </div>
+  </div>
+
+  <div class="numbers">
+    <div><b>604</b><span>صفحة مصحف المدينة</span></div>
+    <div><b>5</b><span>طرق حساب للمواقيت</span></div>
+    <div><b>12</b><span>شهرًا لأطول خطة ختمة</span></div>
+    <div><b>0</b><span>إعلانات أو حسابات</span></div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sechead"><h2>ما يجده المستخدم</h2><span>المميزات</span></div>
+    <div class="list">
+      <div class="item"><i>٠١</i><div><h3>مواقيت تُحسب على الجهاز</h3><p>من موقعك أو من مدينة تختارها، بطرق مصر ورابطة العالم الإسلامي وأم القرى وكراتشي وISNA، مع خيار العصر الحنفي.</p></div></div>
+      <div class="item"><i>٠٢</i><div><h3>أذان بصوت المؤذن</h3><p>تنبيه للصلاة التالية، واختبار للصوت، وإعادة جدولة التنبيه تلقائيًا بعد إعادة تشغيل الهاتف.</p></div></div>
+      <div class="item"><i>٠٣</i><div><h3>قبلة بالبوصلة</h3><p>اتجاه محسوب جغرافيًا، وبوصلة حيّة تُصحّح انحراف الحساسات المغناطيسية.</p></div></div>
+      <div class="item"><i>٠٤</i><div><h3>المصحف كاملًا</h3><p>604 صفحات من مصحف المدينة، فهرس للسور والأجزاء، بحث في النص العثماني، وحفظ للصفحات. بعد تنزيل الصفحات مرة واحدة يعمل بدون إنترنت.</p></div></div>
+      <div class="item"><i>٠٥</i><div><h3>خطة ختمة</h3><p>خطط من شهر إلى 12 شهرًا، ورد يومي واضح، وتذكير في الوقت الذي تختاره، وشاشة تقدّم تحفظ إنجازك.</p></div></div>
+      <div class="item"><i>٠٦</i><div><h3>أذكار وسبحة</h3><p>أذكار الصباح والمساء وبعد الصلاة، وسبحة مستقلة بأهداف 33 و99 و100 و1000 مع حفظ تلقائي للعدّاد.</p></div></div>
+      <div class="item"><i>٠٧</i><div><h3>أدعية وتقويم هجري</h3><p>أدعية قرآنية ونبوية مع مراجعها، وتقويم هجري شهري بالمناسبات، مع تنبيه لاحتمال اختلاف التاريخ يومًا بسبب الرؤية.</p></div></div>
+      <div class="item"><i>٠٨</i><div><h3>واجهة «نور»</h3><p>عربية بالكامل، داكنة بلمسة ذهبية، بشريط تنقل عائم وخطوط واضحة للقراءة الطويلة.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="verse">
+  <div class="wrap">
+    <p>﴿ وَأَقِمِ الصَّلَاةَ ۖ إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ ﴾</p>
+    <span>سورة العنكبوت · الآية 45</span>
+  </div>
+</div>
+
+<section id="shots">
+  <div class="wrap">
+    <div class="sechead"><h2>شاشات من التطبيق</h2><span>لقطات حقيقية</span></div>
+    <div class="shots">
+      <figure><img src="times.jpg" alt="شاشة مواقيت اليوم"><figcaption>مواقيت اليوم</figcaption></figure>
+      <figure><img src="qibla.jpg" alt="شاشة القبلة"><figcaption>القبلة بالبوصلة</figcaption></figure>
+      <figure><img src="mushaf.jpg" alt="صفحة من المصحف"><figcaption>المصحف — 604 صفحات</figcaption></figure>
+      <figure><img src="quran.jpg" alt="فهرس سور القرآن"><figcaption>فهرس القرآن</figcaption></figure>
+      <figure><img src="adhkar.jpg" alt="شاشة الأذكار"><figcaption>الأذكار</figcaption></figure>
+      <figure><img src="tasbeeh.jpg" alt="شاشة السبحة"><figcaption>السبحة</figcaption></figure>
+      <figure><img src="calendar.jpg" alt="شاشة التقويم الهجري"><figcaption>التقويم الهجري</figcaption></figure>
+      <figure><img src="home.jpg" alt="الشاشة الرئيسية"><figcaption>المواقيت</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="sechead"><h2>التثبيت</h2><span>ثلاث خطوات</span></div>
+    <div class="steps">
+      <div class="step"><p><b>نزّل الملف.</b> اضغط زر التحميل وسيبدأ تنزيل al-salah-3.2.5.apk مباشرة (20.2 م.ب).</p></div>
+      <div class="step"><p><b>اسمح بالتثبيت.</b> افتح الملف، وإن طلب الهاتف السماح بالتركيب من هذا المصدر فعّله ثم أكمل.</p></div>
+      <div class="step"><p><b>افتح وامنح الأذونات.</b> الموقع والإشعارات، ولأدق تنبيه فعّل «التنبيهات الدقيقة» من إعدادات أندرويد.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap close">
+  <h2>حمّل المؤذن وابدأ يومك على أذان</h2>
+  <p>الإصدار 3.2.5 · أندرويد 8.0 أو أحدث · مجاني بالكامل</p>
+  <a class="btn" href="https://github.com/mas2026zoom-dotcom/-/releases/download/v3.2.5/al-salah-3.2.5.apk" download>
+    <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+    تحميل التطبيق (APK)
+  </a>
+</div>
 
 <footer>
-  <div class="wrap foot">
-    <div class="brand">
-      <img src="icon.png" alt="" width="34" height="34" style="border-radius:10px">
-      <span>المؤذن<small>AL-SALAH</small></span>
-    </div>
-    <div>الإصدار 3.2.5 · ملف APK لأجهزة أندرويد</div>
-    <div><a href="https://github.com/mas2026zoom-dotcom/-/releases" target="_blank" rel="noopener">كل الإصدارات</a> · <a href="#install">طريقة التثبيت</a></div>
+  <div class="wrap">
+    <span>المؤذن · AL-SALAH — تطبيق أندرويد مستقل</span>
+    <span><a href="https://github.com/mas2026zoom-dotcom/-/releases">كل الإصدارات</a> · <a href="#install">طريقة التثبيت</a></span>
   </div>
 </footer>
 </body>
