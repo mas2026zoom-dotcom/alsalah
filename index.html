@@ -95,7 +95,9 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);
 }
 .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.15)}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:28px}
-.meta{margin:20px 0 0;color:#7f9a8c;font-size:14px;line-height:2}
+.meta{margin:20px 0 0;color:#7f9a8c;font-size:14px;line-height:2;display:flex;flex-wrap:wrap;gap:0 0}
+.meta span{white-space:nowrap}
+.meta span+span::before{content:"·";margin:0 9px;color:#4d6a5c}
 .meta b{color:#c7dbcf;font-weight:700}
 .hash{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#6d8a7b;word-break:break-all;max-width:44ch;margin-top:6px;direction:ltr;text-align:right}
 
@@ -253,7 +255,7 @@ footer{border-top:1px solid rgba(242,203,107,.12);padding:34px 0 44px;color:#7f9
           </a>
           <a class="btn btn-ghost btn-lg" href="#shots">شاهد صور التطبيق</a>
         </div>
-        <p class="meta">الإصدار <b>3.2.5</b> · أندرويد <b>8.0 أو أحدث</b> · الحجم <b>20.2 م.ب</b> · <b>مجاني بالكامل</b></p>
+        <p class="meta"><span>الإصدار <b>3.2.5</b></span><span>أندرويد <b>8.0 أو أحدث</b></span><span>الحجم <b>20.2 م.ب</b></span><span><b>مجاني بالكامل</b></span></p>
         <div class="hash">SHA-256 &nbsp;cf1dc69a33a9ca3d…bcda685a67</div>
       </div>
       <div class="stage">
